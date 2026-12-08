@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8fb">
+  <meta name="description" content="Scopri il menù settimanale ARKadia e prenota il tuo pasto.">
+  <title>ARKadia Menù — Menù della settimana</title>
+  <link rel="icon" href="./assets/arkadia.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./manager.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Vai al menù</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Menù ARKadia YOUNG, pagina iniziale">
+        <img src="./assets/arkadia.svg" width="40" height="40" alt="">
+        <span class="brand-text"><strong>Menù ARKadia YOUNG</strong><small>Senza account</small></span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="manager-button" id="open-manager"><span id="lock-icon" aria-hidden="true"></span>Gestore</button>
+        <button type="button" class="icon-button theme-toggle" id="theme" aria-label="Attiva tema scuro"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="selection">
+      <section class="week" id="menu" aria-labelledby="week-title">
+        <div class="week-heading">
+          <div class="week-title"><span id="week-icon" aria-hidden="true"></span><h1 id="week-title">Menù della settimana</h1></div>
+          <p id="week-range"></p>
+        </div>
+        <div class="days" id="days" role="group" aria-label="Giorni del menù"></div>
+      </section>
+
+      <div id="menu-toolbar" class="menu-toolbar" hidden>
+        <div class="view-row">
+          <p id="active-date" class="active-date"></p>
+          <div class="segmented" id="view-switch" role="group" aria-label="Visualizzazione del menù">
+            <button type="button" data-view="scroll" aria-pressed="true"><span id="list-icon" aria-hidden="true"></span>Scorrevole</button>
+            <button type="button" data-view="step" aria-pressed="false"><span id="step-icon" aria-hidden="true"></span>Passo‑passo</button>
+          </div>
+        </div>
+        <nav class="course-nav" id="course-nav" aria-label="Portate"></nav>
+      </div>
+    </div>
+    <div id="service-status" class="service-status" role="status"></div>
+    <div class="menu-layout" id="menu-layout">
+      <div id="menu-content" class="menu-content">
+        <div class="empty-state" aria-busy="true"><p>Caricamento del menù…</p></div>
+      </div>
+      <aside class="summary" id="summary" aria-label="Riepilogo dell’ordine"></aside>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>ARKadia Menù</span>
+    <a href="#menu">Torna alla scelta dei giorni ↑</a>
+  </footer>
+
+  <aside id="mobile-dock" class="mobile-dock" aria-label="Barra dell’ordine" data-mode="bar" hidden></aside>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+
+  <dialog id="order-dialog" class="order-dialog" aria-labelledby="order-dialog-title">
+    <div id="order-dialog-inner"></div>
+  </dialog>
+  <noscript><div class="shell empty-state">Attiva JavaScript per consultare il menù e inviare un ordine.</div></noscript>
+</body>
+</html>
